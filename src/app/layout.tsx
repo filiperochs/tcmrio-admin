@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TCM Admin - Painel Administrativo",
+  title: "TCMRio Admin - Painel Administrativo",
   description: "Painel administrativo do Tribunal de Contas do Município do Rio de Janeiro",
 };
 

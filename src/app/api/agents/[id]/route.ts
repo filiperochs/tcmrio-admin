@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { Agent } from "@/types/agent";
 
-// Mock data - Mesmos dados da rota principal (em produção viria de um banco de dados)
+// mock de agentes
 const mockAgents: Agent[] = [
   {
     id: "1",
@@ -116,7 +116,7 @@ export async function GET(
       );
     }
 
-    // Simular delay de rede
+    // delay
     await new Promise((resolve) => setTimeout(resolve, 200));
 
     return NextResponse.json(agent);

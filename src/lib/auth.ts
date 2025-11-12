@@ -1,6 +1,3 @@
-// Utilitários para autenticação mock
-// Em produção, isso seria integrado com NextAuth.js adequadamente
-
 export interface AuthUser {
   email: string;
   name: string;
@@ -33,7 +30,6 @@ export const authStorage = {
     if (!token) return null;
 
     try {
-      // Decodificar base64 no browser
       const decoded = JSON.parse(
         atob(token)
       );

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Mock de autenticação - Em produção, isso seria integrado com um sistema real
+// mock de autenticação
 const MOCK_USERS = [
   {
     email: "admin@tcm.rj.gov.br",
@@ -37,12 +37,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Simular JWT token (em produção, usar biblioteca como jose ou jsonwebtoken)
+    // mock de token JWT
     const token = Buffer.from(
       JSON.stringify({ email: user.email, name: user.name, iat: Date.now() })
     ).toString("base64");
 
-    // Simular delay de rede
+    // delay
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     return NextResponse.json({

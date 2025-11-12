@@ -13,12 +13,12 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-      // Decodificar token mock (em produção, validar com biblioteca apropriada)
+      // decodificar token mock
       const decoded = JSON.parse(
         Buffer.from(token, "base64").toString("utf-8")
       );
 
-      // Simular delay de rede
+      // delay
       await new Promise((resolve) => setTimeout(resolve, 200));
 
       return NextResponse.json({

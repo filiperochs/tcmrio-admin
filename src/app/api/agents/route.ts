@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { Agent, AgentFilters } from "@/types/agent";
 
-// Mock data - Simulação de dados de agentes públicos
+// Mock de agentes públicos
 const mockAgents: Agent[] = [
   {
     id: "1",
@@ -112,7 +112,6 @@ export async function GET(request: NextRequest) {
 
     let filteredAgents = [...mockAgents];
 
-    // Aplicar filtros
     if (filters.nome) {
       const nomeLower = filters.nome.toLowerCase();
       filteredAgents = filteredAgents.filter((agent) =>
@@ -133,7 +132,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Simular delay de rede
+    // delay
     await new Promise((resolve) => setTimeout(resolve, 300));
 
     return NextResponse.json(filteredAgents);
