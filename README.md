@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TCMRio Admin - Painel Administrativo
 
-## Getting Started
+Painel administrativo de agentes públicos desenvolvido como desafio técnico para o Tribunal de Contas do Município do Rio de Janeiro (TCMRio), voltado à visualização e gestão de dados de agentes públicos.
 
-First, run the development server:
+## 📋 Sobre o Projeto
+
+Esta aplicação oferece uma interface moderna, responsiva e acessível para:
+
+- Visualização de agentes públicos em formato de tabela
+- Filtragem e busca por nome ou status
+- Visualização de detalhes através de modais
+- Autenticação de usuários
+- Estatísticas em tempo real (total, ativos, inativos, suspensos)
+
+## 🚀 Tecnologias
+
+- **React 19** + **Next.js 16** + **TypeScript**
+- **Tailwind CSS** para estilização
+- **Radix UI** para componentes acessíveis (Dialog, Select, Tooltip)
+- **React Query** (@tanstack/react-query) para gerenciamento de estado e cache
+- **Axios** para requisições HTTP
+- **NextAuth.js** para autenticação
+- **Sonner** para notificações toast
+- **Motion** para animações suaves
+- **Lucide React** para ícones
+- **Jest** + **Testing Library** para testes
+
+## 📦 Instalação
+
+Instale as dependências usando pnpm:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Comandos Disponíveis
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Desenvolvimento
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Inicia o servidor de desenvolvimento:
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+A aplicação estará disponível em [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Gera a build de produção:
 
-## Deploy on Vercel
+```bash
+pnpm build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Produção
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Inicia o servidor de produção (após o build):
+
+```bash
+pnpm start
+```
+
+### Testes
+
+Executa os testes:
+
+```bash
+pnpm test
+```
+
+Executa os testes em modo watch:
+
+```bash
+pnpm test:watch
+```
+
+Executa os testes com cobertura:
+
+```bash
+pnpm test:coverage
+```
+
+### Lint
+
+Executa o linter:
+
+```bash
+pnpm lint
+```
+
+## 🔐 Autenticação
+
+O sistema possui autenticação simulada. Use as seguintes credenciais para teste:
+
+- **Admin:** `admin@tcm.rj.gov.br` / `admin123`
+- **Usuário:** `user@tcm.rj.gov.br` / `user123`
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/              # Rotas e páginas (App Router)
+│   ├── api/          # API routes
+│   ├── login/        # Página de login
+│   └── painel/       # Página principal do painel
+├── components/
+│   ├── custom/       # Componentes customizados
+│   └── ui/           # Componentes base (Radix UI)
+├── hooks/            # Custom hooks
+├── lib/              # Utilitários e configurações
+├── types/            # Definições de tipos
+└── styles/           # Estilos globais
+```
+
+## 🎨 Funcionalidades
+
+- ✅ Listagem de agentes públicos em tabela responsiva
+- ✅ Filtros por nome e status
+- ✅ Modal com detalhes do agente
+- ✅ Estatísticas em tempo real
+- ✅ Autenticação com proteção de rotas
+- ✅ Notificações toast para feedback
+- ✅ Animações suaves
+- ✅ Design responsivo
+- ✅ Testes unitários
+
+## 📝 Licença
+
+Este projeto é público.
