@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "../styles/globals.css";
-import { ReactQueryProvider } from "@/lib/react-query";
 import { Toaster } from "sonner";
+
+import { ReactQueryProvider } from "@/lib/react-query";
+
+import "../styles/globals.css";
+
 import { Header } from "@/components/custom/Header";
 
 const geistSans = Geist({
@@ -33,7 +36,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <Header />
           {children}
-          <Toaster position="top-right" richColors />
+          <Toaster position="top-center" richColors />
         </ReactQueryProvider>
       </body>
     </html>
