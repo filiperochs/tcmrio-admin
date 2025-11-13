@@ -1,7 +1,7 @@
 "use client";
 
-import { Search, Filter } from "lucide-react";
 import { useState } from "react";
+import { Search, Filter } from "lucide-react";
 import type { AgentStatus, AgentFilters as AgentFiltersType } from "@/types/agent";
 
 interface AgentFiltersProps {

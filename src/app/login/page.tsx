@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 import { Loader2, Mail, Lock, LogIn } from "lucide-react";
+
+import { useAuth } from "@/hooks/useAuth";
+
+import { InputWithIcon } from "@/components/custom/InputWithIcon";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -16,8 +20,9 @@ export default function LoginPage() {
 
     const result = await login(email, password);
 
-    if (!result.success) {
+    if (result?.success === false) {
       setIsSubmitting(false);
+      toast.error(result?.error || "Erro ao realizar login");
     }
   };
 
@@ -40,49 +45,29 @@ export default function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-zinc-700 mb-2"
-              >
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seu@email.com"
-                  required
-                  disabled={isSubmitting}
-                  className="w-full rounded-lg border border-zinc-200 bg-white pl-10 pr-4 py-2.5 text-sm placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-200 disabled:bg-zinc-50 disabled:cursor-not-allowed"
-                />
-              </div>
-            </div>
+            <InputWithIcon
+              icon={Mail}
+              label="Email"
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="seu@email.com"
+              required
+              disabled={isSubmitting}
+            />
 
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-zinc-700 mb-2"
-              >
-                Senha
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  disabled={isSubmitting}
-                  className="w-full rounded-lg border border-zinc-200 bg-white pl-10 pr-4 py-2.5 text-sm placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-200 disabled:bg-zinc-50 disabled:cursor-not-allowed"
-                />
-              </div>
-            </div>
+            <InputWithIcon
+              icon={Lock}
+              label="Senha"
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              disabled={isSubmitting}
+            />
 
             <button
               type="submit"

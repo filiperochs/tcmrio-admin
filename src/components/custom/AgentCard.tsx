@@ -1,9 +1,10 @@
 "use client";
 
-import type { Agent } from "@/types/agent";
 import { User, Mail, Phone, Building2 } from "lucide-react";
 import { motion } from "motion/react";
 import classNames from "classnames";
+
+import type { Agent } from "@/types/agent";
 
 interface AgentCardProps {
   agent: Agent;

@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
+import { LogOut, User } from "lucide-react";
+
 import { AuthUser } from "@/lib/auth";
 import { useAuth } from "@/hooks/useAuth";
-import { LogOut, User } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "../ui/dialog";
 
 interface UserProfileProps {

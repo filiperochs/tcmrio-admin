@@ -1,19 +1,24 @@
 "use client";
 
-import { Users } from "lucide-react";
-import { UserProfile } from "./UserProfile";
-import { authStorage } from "@/lib/auth";
 import { useEffect, useState } from "react";
+import { Users } from "lucide-react";
+
+import { authStorage } from "@/lib/auth";
 import type { AuthUser } from "@/lib/auth";
 
+import { UserProfile } from "./UserProfile";
+
 export function Header() {
-  const [user, setUser] = useState<AuthUser | null>(() => {
-    if (typeof window === "undefined") return null;
-    return authStorage.getUser();
-  });
+  const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
-    // Listener para mudanças no localStorage
+    const user = authStorage.getUser();
+    if (user) {
+      setTimeout(() => {
+        setUser(user);
+      }, 0);
+    }
+
     const handleStorageChange = () => {
       setUser(authStorage.getUser());
     };

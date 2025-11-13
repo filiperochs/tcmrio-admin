@@ -1,14 +1,6 @@
 "use client";
 
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import type { Agent } from "@/types/agent";
-import {
   User,
   Mail,
   Phone,
@@ -18,6 +10,16 @@ import {
   FileText,
 } from "lucide-react";
 import classNames from "classnames";
+
+import type { Agent } from "@/types/agent";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface AgentModalProps {
   agent: Agent | null;
@@ -38,12 +40,15 @@ const statusLabels = {
 };
 
 function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  try {
+    const date = new Date(dateString);
+    const day = String(date.getUTCDate()).padStart(2, "0");
+    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+    const year = date.getUTCFullYear();
+    return `${day}/${month}/${year}`;
+  } catch {
+    return dateString;
+  }
 }
 
 function formatCurrency(value: number): string {
